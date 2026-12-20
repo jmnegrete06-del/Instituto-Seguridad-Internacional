@@ -166,7 +166,7 @@ export default function App() {
             </div>
             {!logoError ? (
               <img
-                src="/assets/logo-isi.jpg"
+                src="./assets/logo-isi.jpg"
                 alt="Logotipo de ISI Valledupar"
                 referrerPolicy="no-referrer"
                 onError={() => setLogoError(true)}
