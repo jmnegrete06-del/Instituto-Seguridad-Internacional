@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #0b1638;
+  --ink-muted: #3b4668;
+  --soft: #eef1fa;
+  --blue: #0a1ee0;
+  --navy: #0b1f5c;
+  --link: #0a1ee0;
+  --line: #d5dbf2;
+  --wa: #128c4a;
+  --wa-hover: #0e733c;
+  --shadow-offset: #0a1ee01c;
+  --hero-glow: #0a1ee020;
+  --band-stripe: #0a1ee014;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #080e24;
+    --ink: #e8ecfa;
+    --ink-muted: #b1bddc;
+    --soft: #111a3a;
+    --link: #8f9bff;
+    --line: #223063;
+    --shadow-offset: #0a1ee038;
+    --hero-glow: #2a3df033;
+    --band-stripe: #6b7bff1f;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Barlow", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #6b7bff;
+  outline-offset: 3px;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(-8%, 10%);
+  }
+}
+
+@keyframes marqueeRun {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bandSlide {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 460px 0;
+  }
+}
+
+.hero-glow {
+  background: radial-gradient(circle, var(--hero-glow) 0%, transparent 62%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.marquee-track {
+  display: inline-flex;
+  animation: marqueeRun 38s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.band-stripes {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--band-stripe) 0 2px,
+    transparent 2px 46px
+  );
+  animation: bandSlide 20s linear infinite;
+}
+
+.pic-frame {
+  background: linear-gradient(135deg, #f6f8ff, #e3e9ff);
+  border: 1px solid var(--line);
+  box-shadow: 10px 10px 0 var(--shadow-offset);
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rv.on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+}

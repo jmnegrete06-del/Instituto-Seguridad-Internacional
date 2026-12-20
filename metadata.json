@@ -1,0 +1,6 @@
+{
+  "name": "ISI Valledupar",
+  "description": "Sitio de ISI Valledupar, academia de formación en seguridad privada. Cursos de vigilante, escolta, supervisor y medios tecnológicos, misión, visión, compromiso, anuncios, sedes en Colombia y contacto por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
